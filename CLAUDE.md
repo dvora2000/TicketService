@@ -57,6 +57,8 @@ Moving from `Resolved` back to `InProgress` is allowed.
 - Built-in `ILogger`, console only, structured placeholders. Include EventId and TicketId.
 - Information: received, processed, duplicate. Warning: stale event, 400, 404, 409. Error: unexpected, 500.
 - Never log customerId or subject.
+- Exception: a request that cannot be parsed has no EventId or TicketId to log. Log only the names of
+  the bad fields, never values or error messages. A parsed but invalid request still logs both ids.
 
 ## Out of scope
 RabbitMQ, outbox, workers, Docker, CI/CD, authentication, UI, Oracle, Elasticsearch. Do not add them.

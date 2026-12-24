@@ -1,6 +1,30 @@
-@TicketService.Api_HostAddress = http://localhost:5096
+@host = http://localhost:5096
 
-GET {{TicketService.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Create a ticket
+POST {{host}}/api/ticket-events
+Content-Type: application/json
 
-###
+{
+  "eventId": "evt-1001",
+  "ticketId": "T-501",
+  "customerId": "C-100",
+  "type": "Created",
+  "status": "Open",
+  "subject": "Customer cannot log in",
+  "occurredAt": "2026-10-20T10:30:00Z"
+}
+
+### Change its status
+POST {{host}}/api/ticket-events
+Content-Type: application/json
+
+{
+  "eventId": "evt-1002",
+  "ticketId": "T-501",
+  "type": "StatusChanged",
+  "status": "InProgress",
+  "occurredAt": "2026-10-20T11:00:00Z"
+}
+
+### Read the ticket
+GET {{host}}/api/tickets/T-501

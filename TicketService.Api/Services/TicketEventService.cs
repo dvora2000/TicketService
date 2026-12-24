@@ -71,9 +71,14 @@ public class TicketEventService(AppDbContext db, ILogger<TicketEventService> log
         var ticket = await db.Tickets.AsNoTracking()
             .SingleOrDefaultAsync(t => t.TicketId == ticketId, cancellationToken);
 
-        return ticket is null
-            ? null
-            : new TicketResponse(ticket.TicketId, ticket.CustomerId, ticket.Subject, ticket.Status, ticket.UpdatedAt);
+        if (ticket is null)
+        {
+            logger.LogWarning("Ticket {TicketId} not found", ticketId);
+            return null;
+        }
+
+        return new TicketResponse(
+            ticket.TicketId, ticket.CustomerId, ticket.Subject, ticket.Status, ticket.UpdatedAt);
     }
 
     private static string? Validate(TicketEventRequest request)
