@@ -111,13 +111,16 @@ public class TicketEventService(AppDbContext db, ILogger<TicketEventService> log
         var status = request.Status!.Value;
         var occurredAt = ToUtc(request.OccurredAt!.Value);
 
+        // Read the ticket before checking the event. Both are saved together, so if a parallel copy of this
+        // event created the ticket we just read, the check below is sure to see the event too.
+        var ticket = await db.Tickets.SingleOrDefaultAsync(t => t.TicketId == ticketId, cancellationToken);
+
         // Only a shortcut: the primary key on EventId is the real guard.
         if (await EventExistsAsync(eventId, cancellationToken))
         {
             return Duplicate(request);
         }
 
-        var ticket = await db.Tickets.SingleOrDefaultAsync(t => t.TicketId == ticketId, cancellationToken);
         var outcome = TicketEventOutcome.Processed;
 
         if (request.Type == EventType.Created)
