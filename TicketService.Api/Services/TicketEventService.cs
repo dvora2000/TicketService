@@ -153,6 +153,10 @@ public class TicketEventService(AppDbContext db, ILogger<TicketEventService> log
         {
             ticket.Status = status;
             ticket.UpdatedAt = occurredAt;
+
+            // Write the status even if it matches what we read: an event with the same time may have changed
+            // it since, without changing UpdatedAt, so the concurrency check would not notice.
+            db.Entry(ticket).Property(t => t.Status).IsModified = true;
         }
 
         db.Events.Add(new ProcessedEvent { EventId = eventId, TicketId = ticketId });
