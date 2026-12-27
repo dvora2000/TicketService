@@ -1,8 +1,10 @@
-### 1
+### 1. A significant prompt
 
 > read claude.md and implement only the data stage: enums, entities, AppDbContext, SQLite registration and schema creation at startup. Status stored as text, UpdatedAt always UTC. No controllers or event logic yet. Show me a short plan first and wait for my approval.
 
-### 2
+I wanted the AI to work on one small stage at a time and to show me a plan first, so I could check the design and understand the code before anything was written.
+
+### 2. Something I changed, and why
 
 I asked a code-reviewer agent to review the AI-written code. It found a bug: when the same Created request is sent twice in parallel, one of them could get 409 instead of 200.
 
